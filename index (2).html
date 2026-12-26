@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee5d8">
+<title>Pour Lana — Un endroit rien qu'à toi</title>
+<style>
+:root{--bg:#f4eee5;--paper:#fffaf3;--ink:#49382f;--muted:#89766a;--brown:#8b6550;--line:#e4d7c8;--accent:#a77c65}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#fffdf9 0,transparent 34rem),var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65;position:relative;overflow-x:hidden}
+.background-notes{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;color:#987b68}
+.background-notes span{position:absolute;font-style:italic;white-space:nowrap;opacity:.105;letter-spacing:.04em}
+.background-notes span:nth-child(1){top:18%;left:-24px;transform:rotate(-90deg);font-size:15px}
+.background-notes span:nth-child(2){top:34%;right:-30px;transform:rotate(90deg);font-size:13px}
+.background-notes span:nth-child(3){top:67%;left:3%;font-size:13px}
+.background-notes span:nth-child(4){top:83%;right:2%;font-size:15px}
+.wrap{position:relative;z-index:1}
+button,input{font:inherit}
+.wrap{width:min(100% - 34px,720px);margin:auto}
+header{text-align:center;padding:54px 0 25px}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(43px,10vw,66px);font-weight:400;font-style:italic;line-height:1.05;color:var(--brown);margin:13px 0 8px}
+.subtitle{color:var(--muted);font-size:16px;margin:0 auto;max-width:440px}
+.photo-frame{width:min(270px,78vw);margin:26px auto 9px;padding:7px;background:#fffaf3;border:1px solid #d9c8b7;box-shadow:0 7px 20px rgba(80,55,40,.10);transform:rotate(-1deg)}
+.photo-frame img{display:block;width:100%;height:174px;object-fit:cover;object-position:center 48%;border:1px solid #eee3d7}
+.memory{font-size:13px;color:var(--muted);font-style:italic;margin:0 0 24px}
+.quote{max-width:550px;margin:0 auto 38px;text-align:center;padding:21px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:17px;font-style:italic;color:#6d5547}
+.quote small{display:block;font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a18c7d;margin-top:12px}
+.section-title{text-align:center;margin:42px 0 20px}
+.section-title h2{font-size:28px;font-weight:400;font-style:italic;margin:0;color:var(--brown)}
+.section-title p{font:10px Arial,sans-serif;letter-spacing:.16em;color:var(--muted);margin:5px 0 0}
+.letter{background:rgba(255,250,243,.82);border:1px solid var(--line);padding:21px 22px;margin:13px 0;border-radius:3px;box-shadow:0 8px 22px rgba(80,55,40,.035)}
+.letter.main{border-color:#cdb6a4;background:#fffaf4;padding:25px 24px}
+.letter-head{display:flex;gap:15px;align-items:flex-start}
+.num{font-size:12px;letter-spacing:.1em;color:#b18d76;padding-top:5px}
+h3{font-size:21px;font-weight:400;font-style:italic;margin:0;color:#624a3b}
+.hint{font-size:13px;color:var(--muted);margin:4px 0 13px}
+.audio-label{font:10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#9a8170;margin:13px 0 5px}
+audio{display:block;width:100%;height:42px;accent-color:var(--brown)}
+.music-intro{max-width:570px;margin:0 auto 20px;text-align:center;color:var(--muted);font-size:14px;font-style:italic}.music-list{display:grid;gap:10px}
+.song{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;background:rgba(255,250,243,.8);border:1px solid var(--line)}
+.song strong{display:block;font-weight:400;color:#5d4638}
+.song span{font:11px Arial,sans-serif;color:var(--muted)}
+.song a{white-space:nowrap;color:var(--brown);font:10px Arial,sans-serif;letter-spacing:.08em;text-decoration:none;border-bottom:1px solid #c9ad98;padding-bottom:3px}
+.song a:hover{color:#63432f}
+footer{text-align:center;padding:45px 0 55px;color:var(--muted);font-size:13px}
+.signature{font-size:24px;color:var(--brown);font-style:italic;margin:6px 0 12px}
+footer .tiny{font:10px Arial,sans-serif;color:#a18f82}
+.lock{position:fixed;inset:0;background:rgba(54,41,33,.52);display:grid;place-items:center;padding:20px;z-index:10}
+.lock-card{width:min(100%,410px);background:#fffaf3;border:1px solid #d9c8b7;padding:32px 25px;text-align:center;box-shadow:0 18px 60px #30201633}
+.lock-card .kicker{margin-bottom:10px}
+.lock-card h2{font-size:29px;font-weight:400;font-style:italic;color:var(--brown);margin:5px 0 10px}
+.lock-card p{color:var(--muted);font-size:14px}
+.lock-card input{width:100%;padding:12px;border:1px solid var(--line);background:white;text-align:center;color:var(--ink);letter-spacing:.12em;outline-color:var(--accent);margin:8px 0}
+.lock-card button{border:0;background:var(--brown);color:white;padding:12px 18px;width:100%;cursor:pointer;margin-top:7px}
+.error{min-height:20px;color:#9b5146!important;font-size:12px!important}
+.hidden{display:none!important}
+@media(min-width:620px){.letter{padding:24px 28px}.letter.main{padding:29px 32px}}
+</style>
+</head>
+<body>
+<div class="lock" id="lock">
+  <div class="lock-card">
+    <div class="kicker">Un petit secret entre nous</div>
+    <h2>Avant d'entrer…</h2>
+    <p>Quel est le plus beau jour de ma vie pour l'instant ?</p>
+    <form id="unlock-form">
+      <input id="answer" type="text" inputmode="numeric" autocomplete="off" placeholder="JJ/MM/AA" aria-label="Ta réponse">
+      <button type="submit">Découvrir ton petit univers ♡</button>
+    </form>
+    <p class="error" id="error" aria-live="polite"></p>
+  </div>
+</div>
+<div class="background-notes" aria-hidden="true">
+ <span>je t'aime · un peu plus chaque jour</span>
+ <span>toi &amp; moi · mon joli hasard</span>
+ <span>tu es mon endroit préféré ♡</span>
+ <span>toujours un peu de toi dans mes pensées</span>
+</div>
+<main class="wrap">
+<header>
+  <div class="kicker">Un petit endroit rien qu'à toi</div>
+  <h1>Pour Lana</h1>
+  <p class="subtitle">Quelques mots, quelques souvenirs, et ma voix pour te les raconter.</p>
+  <figure class="photo-frame"><img src="photo-nous.webp" alt="Un joli souvenir de nous deux"></figure>
+  <p class="memory">Un joli souvenir de nous deux.</p>
+</header>
+<p class="quote">« Parmi tous les petits bonheurs de la vie, il y a celui de pouvoir dire : je t'ai, et je t'aime. »<small>♡</small></p>
+
+<section>
+ <div class="section-title"><h2>Une lettre pour toi</h2><p>QUELQUES MOTS RIEN QUE POUR TOI</p></div>
+ <article class="letter main">
+  <div class="letter-head"><div class="num">♡</div><div><h3>Je t'aime</h3><p class="hint">Quelques mots pour te rappeler pourquoi tu es l'élue de mon cœur.</p></div></div>
+  
+  <audio controls preload="metadata" src="lettre-je-t-aime.mp3" aria-label="Écouter la lettre Je t'aime"></audio>
+ </article>
+</section>
+
+<section>
+ <div class="section-title"><h2>Tes petites lettres</h2></div>
+ <div id="letters">
+  <article class="letter"><div class="letter-head"><div class="num">01</div><div><h3>Quand tu t'ennuies</h3><p class="hint">Un petit message pour t'occuper et te faire penser à moi.</p></div></div><audio controls preload="none" src="quand-tu-t-ennuies.mp3" aria-label="Quand tu t'ennuies"></audio></article>
+  <article class="letter"><div class="letter-head"><div class="num">02</div><div><h3>Quand tu es malade</h3><p class="hint">Un peu de douceur pour les jours où tu ne te sens pas très bien.</p></div></div><audio controls preload="none" src="quand-tu-es-malade.mp3" aria-label="Quand tu es malade"></audio></article>
+  <article class="letter"><div class="letter-head"><div class="num">03</div><div><h3>Quand tu as du mal à t'endormir</h3><p class="hint">Une petite pensée pour accompagner la fin de ta journée.</p></div></div><audio controls preload="none" src="quand-tu-as-du-mal-a-t-endormir.mp3" aria-label="Quand tu as du mal à t'endormir"></audio></article>
+  <article class="letter"><div class="letter-head"><div class="num">04</div><div><h3>Quand tu as besoin de rire</h3><p class="hint">Parce qu'un sourire, même tout petit, ça fait du bien.</p></div></div><audio controls preload="none" src="quand-tu-as-besoin-de-rire.mp3" aria-label="Quand tu as besoin de rire"></audio></article>
+  <article class="letter"><div class="letter-head"><div class="num">05</div><div><h3>Quand tu doutes de toi</h3><p class="hint">Pour te rappeler tout ce que tu as de beau en toi.</p></div></div><audio controls preload="none" src="quand-tu-doutes-de-toi.mp3" aria-label="Quand tu doutes de toi"></audio></article>
+  <article class="letter"><div class="letter-head"><div class="num">06</div><div><h3>Quand tu as besoin d'un câlin</h3><p class="hint">Un câlin à distance, en attendant le prochain vrai.</p></div></div><audio controls preload="none" src="quand-tu-as-besoin-d-un-calin.mp3" aria-label="Quand tu as besoin d'un câlin"></audio></article>
+ </div>
+</section>
+
+<section>
+ <div class="section-title"><h2>Nos musiques</h2><p>DES CHANSONS QUI ME FONT PENSER À TOI</p></div>
+ <p class="music-intro">Ce sont les chansons qui me font le plus penser à toi quand je les écoute. Chacune me rappelle un petit quelque chose de nous, ce que tu représentes pour moi et tout l'amour que j'ai pour toi. Alors j'avais envie de les rassembler ici, pour que tu puisses les écouter en pensant à nous aussi.</p>
+ <div class="music-list">
+  <div class="song"><div><strong>House of Balloons</strong><span>The Weeknd</span></div><a href="https://www.deezer.com/search/House%20of%20Balloons%20The%20Weeknd" target="_blank" rel="noopener">ÉCOUTER SUR DEEZER ↗</a></div>
+  <div class="song"><div><strong>Die For You</strong><span>The Weeknd</span></div><a href="https://www.deezer.com/search/Die%20For%20You%20The%20Weeknd" target="_blank" rel="noopener">ÉCOUTER SUR DEEZER ↗</a></div>
+  <div class="song"><div><strong>I Wanna Be Yours</strong><span>Arctic Monkeys</span></div><a href="https://www.deezer.com/search/I%20Wanna%20Be%20Yours%20Arctic%20Monkeys" target="_blank" rel="noopener">ÉCOUTER SUR DEEZER ↗</a></div>
+  <div class="song"><div><strong>Until I Found You</strong><span>Stephen Sanchez</span></div><a href="https://www.deezer.com/search/Until%20I%20Found%20You%20Stephen%20Sanchez" target="_blank" rel="noopener">ÉCOUTER SUR DEEZER ↗</a></div>
+  <div class="song"><div><strong>Say Yes to Heaven</strong><span>Lana Del Rey</span></div><a href="https://www.deezer.com/search/Say%20Yes%20to%20Heaven%20Lana%20Del%20Rey" target="_blank" rel="noopener">ÉCOUTER SUR DEEZER ↗</a></div>
+  <div class="song"><div><strong>Yellow</strong><span>Coldplay</span></div><a href="https://www.deezer.com/search/Yellow%20Coldplay" target="_blank" rel="noopener">ÉCOUTER SUR DEEZER ↗</a></div>
+  <div class="song"><div><strong>Nothing's Gonna Hurt You Baby</strong><span>Cigarettes After Sex</span></div><a href="https://www.deezer.com/search/Nothing%27s%20Gonna%20Hurt%20You%20Baby%20Cigarettes%20After%20Sex" target="_blank" rel="noopener">ÉCOUTER SUR DEEZER ↗</a></div>
+ </div>
+</section>
+<footer>
+ <div>Je t'aime, Lana.</div>
+ <div class="signature">Avec tout mon cœur ♡</div>
+ <div class="tiny">Ce petit endroit a été créé spécialement pour toi.</div>
+</footer>
+</main>
+<script>
+document.getElementById('unlock-form').addEventListener('submit',function(e){
+ e.preventDefault();
+ const value=document.getElementById('answer').value.replace(/[^0-9]/g,'');
+ if(value==='280126'){
+  document.getElementById('lock').classList.add('hidden');
+  document.body.style.overflow='auto';
+ }else{
+  document.getElementById('error').textContent='Ce n’est pas tout à fait ça… Essaie encore ♡';
+ }
+});
+document.body.style.overflow='hidden';
+document.querySelectorAll('audio').forEach(current=>{
+ current.addEventListener('error',()=>{
+   const msg=document.createElement('p');
+   msg.className='hint';
+   msg.textContent='Enregistrement momentanément indisponible.';
+   if(!current.dataset.errorShown){current.insertAdjacentElement('afterend',msg);current.dataset.errorShown='1';}
+ });
+ current.addEventListener('play',()=>{
+  document.querySelectorAll('audio').forEach(other=>{if(other!==current)other.pause();});
+ });
+});
+</script>
+</body>
+</html>
